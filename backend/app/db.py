@@ -2,7 +2,7 @@ from collections.abc import Iterator
 from functools import lru_cache
 
 from sqlalchemy import Engine, MetaData, create_engine
-from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session
 
 from app.config import get_settings
 
@@ -14,6 +14,7 @@ class Base(DeclarativeBase):
             "uq": "uq_%(table_name)s_%(column_0_name)s",
             "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
             "pk": "pk_%(table_name)s",
+            "ck": "ck_%(table_name)s_%(constraint_name)s",
         }
     )
 
@@ -27,12 +28,13 @@ def get_engine() -> Engine:
     )
 
 
-# Engine is bound lazily in get_db so importing this module never connects.
-SessionLocal: sessionmaker[Session] = sessionmaker(autoflush=False, expire_on_commit=False)
+def SessionLocal() -> Session:  # noqa: N802
+    # Binds lazily so importing this module never connects.
+    return Session(bind=get_engine(), autoflush=False, expire_on_commit=False)
 
 
 def get_db() -> Iterator[Session]:
-    session = SessionLocal(bind=get_engine())
+    session = SessionLocal()
     try:
         yield session
     except Exception:

@@ -6,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.envelope import envelope
 from app.core.request_id import request_id_var
 
 
@@ -49,17 +50,9 @@ class RateLimited(AppError):
         super().__init__("rate_limited", "Too many requests", 429)
 
 
-def error_body(code: str, message: str, details: dict[str, Any], request_id: str) -> bytes:
-    payload = {
-        "error": {"code": code, "message": message, "details": details, "request_id": request_id}
-    }
-    return json.dumps(payload).encode()
-
-
 def _response(status: int, code: str, message: str, details: dict[str, Any]) -> JSONResponse:
     return JSONResponse(
-        status_code=status,
-        content=json.loads(error_body(code, message, details, request_id_var.get())),
+        status_code=status, content=envelope(code, message, details, request_id_var.get())
     )
 
 

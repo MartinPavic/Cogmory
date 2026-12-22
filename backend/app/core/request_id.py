@@ -7,6 +7,8 @@ import sentry_sdk
 import structlog
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from app.core.envelope import envelope
+
 request_id_var: ContextVar[str] = ContextVar("request_id", default="-")
 
 _VALID = re.compile(r"^[A-Za-z0-9-]{1,64}$")
@@ -44,16 +46,7 @@ class RequestIdMiddleware:
             sentry_sdk.capture_exception()
             if started:
                 raise
-            body = json.dumps(
-                {
-                    "error": {
-                        "code": "internal_error",
-                        "message": "Internal server error",
-                        "details": {},
-                        "request_id": rid,
-                    }
-                }
-            ).encode()
+            body = json.dumps(envelope("internal_error", "Internal server error", {}, rid)).encode()
             await send_with_id(
                 {
                     "type": "http.response.start",

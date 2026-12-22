@@ -1,4 +1,9 @@
-from collections.abc import Iterator
+import os
+
+os.environ["COGMORY_LLM_PROVIDER"] = "fake"
+os.environ["COGMORY_EMBEDDING_PROVIDER"] = "fake"
+
+from collections.abc import Iterator  # noqa: E402
 from pathlib import Path
 
 import pytest
@@ -10,8 +15,8 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from testcontainers.postgres import PostgresContainer
 
-from app.config import Settings
-from app.db import get_db
+from app.config import Settings, get_settings
+from app.db import get_db, get_engine
 from app.health.router import get_readiness_checks
 from app.main import create_app
 
@@ -29,7 +34,13 @@ def pg_url() -> Iterator[str]:
     with PostgresContainer("pgvector/pgvector:pg16", driver="psycopg") as pg:
         url = pg.get_connection_url()
         command.upgrade(alembic_config(url), "head")
-        yield url
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setenv("COGMORY_DATABASE_URL", url)
+            get_settings.cache_clear()
+            get_engine.cache_clear()
+            yield url
+        get_settings.cache_clear()
+        get_engine.cache_clear()
 
 
 @pytest.fixture

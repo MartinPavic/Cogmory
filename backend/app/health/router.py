@@ -5,7 +5,7 @@ import structlog
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
 
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.core.errors import AppError
 from app.db import get_engine
 
@@ -18,13 +18,16 @@ def _check_database() -> None:
         conn.execute(text("SELECT 1"))
 
 
-def _check_redis() -> None:
-    with redis.Redis.from_url(get_settings().redis_url, socket_connect_timeout=2) as r:
-        r.ping()
+def get_readiness_checks(
+    settings: Settings = Depends(get_settings),  # noqa: B008
+) -> dict[str, Callable[[], None]]:
+    def check_redis() -> None:
+        with redis.Redis.from_url(
+            settings.redis_url, socket_connect_timeout=2, socket_timeout=2
+        ) as r:
+            r.ping()
 
-
-def get_readiness_checks() -> dict[str, Callable[[], None]]:
-    return {"database": _check_database, "redis": _check_redis}
+    return {"database": _check_database, "redis": check_redis}
 
 
 @router.get("/live")

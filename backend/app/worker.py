@@ -1,8 +1,10 @@
 from celery import Celery
 
 from app.config import get_settings
+from app.core.observability import setup_observability
 
 _settings = get_settings()
+setup_observability(_settings)
 
 celery_app = Celery(
     "cogmory",
