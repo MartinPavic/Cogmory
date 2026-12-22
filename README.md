@@ -7,7 +7,7 @@ Full specification: [Cogmory_SPEC.md](Cogmory_SPEC.md).
 ## Quick start
 
 ```sh
-cp .env.example .env
+cp .env.example .env   # then set POSTGRES_PASSWORD in .env
 docker compose up --build
 ```
 
