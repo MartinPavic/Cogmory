@@ -1,0 +1,46 @@
+[project]
+name = "cogmory-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "celery>=5.7.0",
+    "fastapi>=0.168.4",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "redis>=8.2.1",
+    "sentry-sdk>=2,<3",
+    "sqlalchemy>=2",
+    "structlog>=26.1.0",
+    "uvicorn>=0.58.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*", "testcontainers.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "testcontainers>=4.15.0",
+]
