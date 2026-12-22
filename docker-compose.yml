@@ -5,7 +5,7 @@ x-backend: &backend
     COGMORY_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-cogmory}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-cogmory}
     COGMORY_REDIS_URL: redis://redis:6379/0
   volumes:
-    - ./storage:/data/storage
+    - storage:/data/storage
   depends_on:
     db:
       condition: service_healthy
@@ -40,7 +40,7 @@ services:
     ports:
       - "${COGMORY_API_PORT:-8000}:8000"
     volumes:
-      - ./storage:/data/storage
+      - storage:/data/storage
       - ./backend/app:/app/app
 
   worker:
@@ -63,3 +63,4 @@ services:
 
 volumes:
   pgdata:
+  storage:
