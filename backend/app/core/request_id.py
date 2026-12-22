@@ -3,6 +3,7 @@ import re
 import uuid
 from contextvars import ContextVar
 
+import sentry_sdk
 import structlog
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -40,6 +41,7 @@ class RequestIdMiddleware:
             await self.app(scope, receive, send_with_id)
         except Exception:
             _log.exception("unhandled_exception", path=scope["path"])
+            sentry_sdk.capture_exception()
             if started:
                 raise
             body = json.dumps(

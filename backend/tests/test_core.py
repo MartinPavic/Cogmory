@@ -1,6 +1,13 @@
+import asyncio
+import uuid
+from unittest.mock import patch
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from starlette.types import Message, Receive, Scope, Send
+
+from app.core.request_id import RequestIdMiddleware
 
 
 def test_request_id_reused_when_valid(client: TestClient) -> None:
@@ -8,15 +15,45 @@ def test_request_id_reused_when_valid(client: TestClient) -> None:
     assert r.headers["X-Request-ID"] == "abc-123"
 
 
-@pytest.mark.parametrize("bad", ["x" * 65, "a b", "a\nb"])
+@pytest.mark.parametrize("bad", ["x" * 65, "a b"])
 def test_request_id_replaced_when_invalid(client: TestClient, bad: str) -> None:
-    try:
-        r = client.get("/api/v1/health/live", headers={"X-Request-ID": bad})
-    except Exception:  # noqa: BLE001 - client may refuse a newline header outright
-        assert "\n" in bad
-        return
+    r = client.get("/api/v1/health/live", headers={"X-Request-ID": bad})
     assert r.headers["X-Request-ID"] != bad
     assert len(r.headers["X-Request-ID"]) == 36
+
+
+def test_request_id_newline_replaced_at_asgi_level() -> None:
+    async def inner(scope: Scope, receive: Receive, send: Send) -> None:
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    sent: list[Message] = []
+
+    async def send(message: Message) -> None:
+        sent.append(message)
+
+    async def receive() -> Message:
+        return {"type": "http.request", "body": b""}
+
+    scope: Scope = {
+        "type": "http",
+        "path": "/",
+        "headers": [(b"x-request-id", b"a\nb")],
+    }
+    asyncio.run(RequestIdMiddleware(inner)(scope, receive, send))
+    rid = dict(sent[0]["headers"])[b"x-request-id"].decode()
+    assert rid != "a\nb"
+    assert str(uuid.UUID(rid)) == rid
+
+
+def test_unhandled_error_reported_to_sentry(app: FastAPI) -> None:
+    @app.get("/api/v1/_boom2")
+    def boom() -> None:
+        raise RuntimeError("x")
+
+    with patch("app.core.request_id.sentry_sdk.capture_exception") as capture:
+        TestClient(app, raise_server_exceptions=False).get("/api/v1/_boom2")
+    capture.assert_called_once()
 
 
 def test_unhandled_error_uses_envelope(app: FastAPI) -> None:
