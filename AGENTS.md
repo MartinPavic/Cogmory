@@ -33,4 +33,5 @@ Run everything: `docker compose up --build` (`--profile web` for the frontend).
 - Generate migrations with `alembic revision --autogenerate` and review them by hand.
 - Regenerate the API client after changing any schema.
 - All routes live under `/api/v1`; errors use the `{"error": {...}}` envelope.
+- Routes read settings via `Depends(get_settings)`; never call `get_settings()` inside a request handler.
 - Config comes from `COGMORY_*` env vars; never commit secrets.

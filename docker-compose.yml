@@ -20,7 +20,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_DB:-cogmory}
     ports:
-      - "${COGMORY_DB_PORT:-5432}:5432"
+      - "127.0.0.1:${COGMORY_DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -32,13 +32,13 @@ services:
   redis:
     image: redis:7
     ports:
-      - "${COGMORY_REDIS_PORT:-6379}:6379"
+      - "127.0.0.1:${COGMORY_REDIS_PORT:-6379}:6379"
 
   api:
     <<: *backend
     command: sh -c "alembic upgrade head && uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --reload"
     ports:
-      - "${COGMORY_API_PORT:-8000}:8000"
+      - "127.0.0.1:${COGMORY_API_PORT:-8000}:8000"
     volumes:
       - storage:/data/storage
       - ./backend/app:/app/app
@@ -53,11 +53,12 @@ services:
     working_dir: /app
     volumes:
       - ./frontend:/app
-    command: sh -c "corepack enable && pnpm install && pnpm dev --host"
+      - /app/node_modules
+    command: sh -c "corepack enable && pnpm install --frozen-lockfile && pnpm dev --host"
     environment:
       VITE_API_PROXY: http://api:8000
     ports:
-      - "${COGMORY_WEB_PORT:-5173}:5173"
+      - "127.0.0.1:${COGMORY_WEB_PORT:-5173}:5173"
     depends_on:
       - api
 
