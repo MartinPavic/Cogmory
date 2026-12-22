@@ -1,29 +1,20 @@
 from collections.abc import Callable
-from functools import lru_cache
 
 import redis
 import structlog
 from fastapi import APIRouter, Depends
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import text
 
 from app.config import get_settings
 from app.core.errors import AppError
+from app.db import get_engine
 
 router = APIRouter(prefix="/health", tags=["health"])
 _log = structlog.get_logger()
 
 
-@lru_cache
-def _engine() -> Engine:
-    return create_engine(
-        get_settings().database_url,
-        pool_pre_ping=True,
-        connect_args={"connect_timeout": 2},
-    )
-
-
 def _check_database() -> None:
-    with _engine().connect() as conn:
+    with get_engine().connect() as conn:
         conn.execute(text("SELECT 1"))
 
 
