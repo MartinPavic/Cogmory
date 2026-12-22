@@ -1,0 +1,82 @@
+{
+  "skills": {
+    "founder-board": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "b0aa6ac77be7fec7c4c09ec2c7ed31bbc8010948fe2767044e94635196e45895",
+      "skillPath": "skills/founder-board/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-brand": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "9917cf384bfa110cff4ff6182e3578122875d91a7f32e660f304c2fbb789d181",
+      "skillPath": "skills/founder-brand/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-cfo": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "08f6d7982d23bfaad8b8819b60e803c8a381e8e21d873ac6ed2932f67c73650e",
+      "skillPath": "skills/founder-cfo/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-competitors": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "4778594e4783e6c518a6a72e0577d246625e1fc721bd9496fa6509e355fb1472",
+      "skillPath": "skills/founder-competitors/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-consumer": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "937e528ef60d676ffc4815a0d2a16f61d7466f12e4eb22bb141089d139259210",
+      "skillPath": "skills/founder-consumer/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-launch": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "76849d7ac02fe52456e9a83e6d10daece5163d0604cc88944d26cf4c7b9e7d79",
+      "skillPath": "skills/founder-launch/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-marketing": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "e5a67a31b0534f135e157a932cdad071deb47a4339a60c64f160bd4757edb272",
+      "skillPath": "skills/founder-marketing/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-offer": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "59dcc8f73436cadaa05d40f2910e77b963d313fca63e298f264b2cc441718301",
+      "skillPath": "skills/founder-offer/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-ops": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "846faf5027911d56cc9f2d778707fdc02dde99da3db1709a6aa45b9d3c32772b",
+      "skillPath": "skills/founder-ops/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-plan": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "7fb705d5ff7b2382c524765bc6817f3bb5e8521c1c68007b0f4546b387adbd33",
+      "skillPath": "skills/founder-plan/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    },
+    "founder-pricing": {
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d",
+      "computedHash": "d35ea39a7dcb727d52a77f8a85ddf4596630088ae2cf9ae5e47fcf5759f0d0d5",
+      "skillPath": "skills/founder-pricing/SKILL.md",
+      "source": "Jakeschincariol/founder-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
